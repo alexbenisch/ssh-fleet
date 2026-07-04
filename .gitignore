@@ -1,0 +1,6 @@
+# CA private keys — encrypt with SOPS/age before committing
+ca/ca_user_key
+ca/ca_host_key
+
+# Build output
+build/fleet_ssh_config
