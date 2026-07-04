@@ -129,13 +129,6 @@ hosts:
 4. Kopiert `build/fleet_ssh_config` nach `~/.ssh/fleet_ssh_config`
 5. Verteilt Public Key: Schleife über Hosts mit `ssh-copy-id -i ~/.ssh/id_ed25519_fleet.pub -p $port $user@$address` — braucht einen initialen Zugang (Passwort oder Bootstrap-Key), das kann das Script nicht umgehen
 
-### Designentscheidungen, die du gegenchecken solltest
-
-- **Statische Infra + wenig Hosts** → Einzel-Key-Distribution ist ok. Wächst das Team/die Fleet, lohnt sich eine **SSH-CA** (`ssh-keygen -s`) statt Pubkey-Verteilung – dann muss bei Personalwechsel nichts auf den Hosts angefasst werden, nur Zertifikate laufen ab.
-- **Idempotenz:** beide Scripts sollten mehrfach ausführbar sein ohne Duplikate (Include-Zeile, Host-Blöcke, YAML-Einträge).
-- **`yq` vs. Python:** Für reines Anhängen eines Eintrags reicht `yq`. Sobald Templating/Logik dazukommt (Gruppen, bedingte Blöcke), ist Python wartbarer.
-
-Soll ich dir die zwei Scripts (`add_host.sh`, `setup_ssh.sh`) komplett ausprogrammieren?
 
 
 ## SSH Certificate Authority – Funktionsweise
