@@ -259,10 +259,4 @@ setup_ssh.sh:
   3. ssh_config Block rendern
 ```
 
-### Praktischer Nebeneffekt
 
-Damit ist Schritt 5 aus `add_host.sh` (Public-Key-Verteilung) komplett automatisierbar, da du sowieso schon per Bootstrap-Zugang auf den Host musst, um seinen Host-Key zu signieren – im selben Rutsch kannst du dort auch `sshd_config` patchen und `TrustedUserCAKeys` für die User-CA setzen.
-
-Zwei CAs (User + Host), zwei private Keys, die sicher aufbewahrt werden müssen (z.B. als GPG-verschlüsselte Datei im Repo, oder besser: Vault/SOPS, da du das ja aus deiner Victron/ScyllaDB-Infra schon kennst mit SOPS/age).
-
-Soll ich dir `add_host.sh` mit CA-Signing-Logik als vollständiges Script schreiben?
